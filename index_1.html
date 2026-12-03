@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Product Form</title>
+  <style>
+    * { box-sizing: border-box; }
+    body { margin: 0; padding: 32px; font-family: Arial, Helvetica, sans-serif; font-size: 16px; color: #000; background: #fff; }
+    form { max-width: 933px; }
+    fieldset { margin: 0 0 8px; padding: 4px 12px 18px 13px; border: 1px solid #aaa; border-radius: 8px; min-width: 0; }
+    legend { padding: 0; }
+    .row { display: grid; grid-template-columns: 181px minmax(0, 1fr); align-items: center; margin-bottom: 8px; }
+    .row:last-child { margin-bottom: 0; }
+    .row.top { align-items: start; }
+    .row.top > label { padding-top: 0; }
+    .row.compact { min-height: 21px; }
+    input[type="text"], input[type="number"], input[type="email"], textarea, select {
+      font: inherit; border: 1px solid #333; border-radius: 4px; background: #fff; padding: 4px 8px;
+    }
+    input[type="text"], input[type="number"], input[type="email"] { width: 222px; max-width: 100%; height: 30px; }
+    textarea { width: 100%; height: 115px; resize: vertical; border-color: #777; }
+    select { justify-self: start; width: 128px; height: 38px; border-color: #777; }
+    .options { display: flex; flex-wrap: wrap; align-items: center; }
+    .options label { display: flex; align-items: center; margin-right: 3px; }
+    .options input { width: 17px; height: 17px; margin: 0 2px 0 3px; }
+    .actions { max-width: 933px; text-align: right; margin-top: 17px; padding-right: 0; }
+    button { font: inherit; color: #fff; background: #0000ff; border: 1px solid #000; border-radius: 7px; height: 39px; padding: 0 9px; cursor: pointer; }
+  </style>
+</head>
+<body>
+  <form action="https://teach-backend-fawn.vercel.app/api/product" method="POST" enctype="multipart/form-data">
+    <fieldset>
+      <legend>General Info</legend>
+      <div class="row">
+        <label for="itemName">Item Name</label>
+        <div><input type="text" id="itemName" name="itemName" required></div>
+      </div>
+      <div class="row top">
+        <label for="itemDescription">Description</label>
+        <textarea id="itemDescription" name="itemDescription" required></textarea>
+      </div>
+      <div class="row">
+        <label for="category">Category</label>
+        <select id="category" name="category">
+          <option value="notSpecified">notSpecified</option>
+          <option value="consumption">consumption</option>
+          <option value="household">household</option>
+          <option value="electronic">electronic</option>
+          <option value="gadget">gadget</option>
+        </select>
+      </div>
+    </fieldset>
+
+    <fieldset>
+      <legend>Misc.</legend>
+      <div class="row">
+        <label for="inventoryAmount">Inventory Amount</label>
+        <div><input type="number" id="inventoryAmount" name="inventoryAmount" min="0" required></div>
+      </div>
+      <div class="row">
+        <label for="listPrice">List price</label>
+        <div><input type="number" id="listPrice" name="listPrice" min="0" step="0.01" required></div>
+      </div>
+      <div class="row compact">
+        <span>Available Stores</span>
+        <div class="options">
+          <label><input type="checkbox" name="availableStore[]" value="Bangkok">Bangkok</label>
+          <label><input type="checkbox" name="availableStore[]" value="Pattaya">Pattaya</label>
+          <label><input type="checkbox" name="availableStore[]" value="Phuket">Phuket</label>
+        </div>
+      </div>
+      <div class="row compact">
+        <span>Available Stores</span>
+        <div class="options">
+          <label><input type="radio" name="status" value="Active" required>Active</label>
+          <label><input type="radio" name="status" value="Inactive">Inactive</label>
+        </div>
+      </div>
+    </fieldset>
+
+    <fieldset>
+      <legend>Staff</legend>
+      <div class="row">
+        <label for="staffEmail">Staff Email</label>
+        <div><input type="email" id="staffEmail" name="staffEmail" required></div>
+      </div>
+    </fieldset>
+
+    <div class="actions"><button type="submit">Submit Form</button></div>
+  </form>
+</body>
+</html>
